@@ -1,0 +1,51 @@
+(A) prod_data.csv
+    prod_id = unique production id 
+    mat_code = raw material (RM) mat_code
+    mat_wt = qty of a specific RM use in a specific Prod_id 
+    prod_date = date of production
+
+(B) rm_list.csv
+    main = Main Raw material
+    Alternative = Alternative Raw material for main
+
+    for this you dont need to know the classiciation of the RM
+
+
+Program to do
+
+- import (B) and put all the RM (main and alternative) together (to a list etc up to you) . we will call this 
+the "Total RM " (all the RM we will to evaluate) 
+- you will need to cleanup or prepare the data here to match the data (ie mat_code) in (A) 
+
+
+- for B , there is nothing to cleanup here but if ever to change only datatype of date to datetime as when you import its a string if
+im not mistaken 
+
+Objective 
+- for each RM in Total RM
+    1) find when is the last used year (when it was last used)of that specific RM and the total qty for that year
+    2) find also the previous 4 yrs from the last used year and the total qty for each of those years
+
+- output wil be an excel or csv, columns are:
+    1) RM 
+    2) Last used year used (string or integer) - LUY
+    3) total qty in LUY (float)    
+    3) total qty in LUY-1 (float)
+    4) total qty in LUY-2 (float)
+    5) total qty in LUY-3 (float)
+    6) total qty in LUY-4 (float)
+  
+
+  Eg
+    1) RM = "abc"
+    2) Last used year used (string or integer)  LUY : 2000
+    3) total qty in LUY (float)  : 10  # this will be year 2000
+    3) total qty in LUY-1 (float) : 5  # this will be year 1999
+    4) total qty in LUY-2 (float) : 0   # this will be year 1998
+    5) total qty in LUY-3 (float) : 200 # this will be year 1997 
+    6) total qty in LUY-4 (float) : 1   # this will be year 1996
+
+    so no usage in year 2001 to 2025 as the last used year is 2000
+    
+
+    
